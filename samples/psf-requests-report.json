@@ -1,0 +1,183 @@
+{
+  "repo": "psf/requests",
+  "url": "https://github.com/psf/requests",
+  "generated_at": "2026-12-02T12:45:35Z",
+  "score": 91,
+  "grade": "A",
+  "categories": {
+    "文档": 16,
+    "许可": 10,
+    "CI与测试": 25,
+    "依赖": 15,
+    "安全": 15,
+    "社区与工程化": 10
+  },
+  "meta": {
+    "description": "A simple, yet elegant, HTTP library.",
+    "stars": 54848,
+    "forks": 10912,
+    "open_issues": 259,
+    "default_branch": "main",
+    "language": "Python",
+    "license": "Apache-2.0",
+    "created_at": "2011-02-13T18:38:17Z",
+    "updated_at": "2026-12-02T12:29:18Z",
+    "topics": [
+      "client",
+      "cookies",
+      "forhumans",
+      "http",
+      "humans",
+      "python",
+      "python-requests",
+      "requests"
+    ],
+    "file_count": 153,
+    "tree_truncated": false
+  },
+  "findings": [
+    {
+      "severity": "low",
+      "category": "文档",
+      "message": "README 缺少「使用」相关内容"
+    },
+    {
+      "severity": "low",
+      "category": "文档",
+      "message": "README 缺少「示例」相关内容"
+    },
+    {
+      "severity": "low",
+      "category": "文档",
+      "message": "README 缺少「许可说明」相关内容"
+    },
+    {
+      "severity": "medium",
+      "category": "文档",
+      "message": "README 有 1 条死链（共检查 18 条）"
+    }
+  ],
+  "fixes": [
+    "修复或删除 README 中的死链"
+  ],
+  "links_checked": [
+    {
+      "url": "https://img.shields.io/pypi/v/requests.svg?maxAge=86400",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://pypi.org/project/requests/",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://img.shields.io/pypi/pyversions/requests.svg",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://pypi.org/project/requests",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://static.pepy.tech/badge/requests/month",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://pepy.tech/project/requests",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://img.shields.io/github/contributors/psf/requests.svg",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://github.com/psf/requests/graphs/contributors",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://readthedocs.org/projects/requests/badge/?version=latest",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://requests.readthedocs.io",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://httpbin.org/basic-auth/user/pass",
+      "ok": false,
+      "status": 401,
+      "note": "HTTP 401"
+    },
+    {
+      "url": "https://github.com/psf/requests/network/dependents?package_id=UGFja2FnZS01NzA4OTExNg%3D%3D",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://github.com/psf/requests/issues/2690",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://github.com/psf/requests.git",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/psf/requests/main/ext/kr.png",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://kennethreitz.org",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/psf/requests/main/ext/psf.png",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://www.python.org/psf",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    }
+  ],
+  "readme_present": true,
+  "readme_chars": 2894,
+  "dependency_files": [
+    "docs/requirements.txt",
+    "pyproject.toml",
+    "setup.py"
+  ],
+  "api_calls": 3,
+  "llm_enabled": "未启用（无 OPENAI_API_KEY）：本报告分数完全由规则引擎给出，未使用任何 LLM。",
+  "llm_commentary": null
+}

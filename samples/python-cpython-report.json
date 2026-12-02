@@ -1,0 +1,176 @@
+{
+  "repo": "python/cpython",
+  "url": "https://github.com/python/cpython",
+  "generated_at": "2026-12-02T12:45:58Z",
+  "score": 97,
+  "grade": "A",
+  "categories": {
+    "文档": 24,
+    "许可": 10,
+    "CI与测试": 25,
+    "依赖": 15,
+    "安全": 15,
+    "社区与工程化": 8
+  },
+  "meta": {
+    "description": "The Python programming language",
+    "stars": 78548,
+    "forks": 36496,
+    "open_issues": 9401,
+    "default_branch": "main",
+    "language": "Python",
+    "license": "NOASSERTION",
+    "created_at": "2017-02-10T19:23:51Z",
+    "updated_at": "2026-12-02T12:42:18Z",
+    "topics": [],
+    "file_count": 6304,
+    "tree_truncated": false
+  },
+  "findings": [
+    {
+      "severity": "low",
+      "category": "文档",
+      "message": "README 没有代码示例块"
+    }
+  ],
+  "fixes": [],
+  "links_checked": [
+    {
+      "url": "https://github.com/python/cpython/actions/workflows/build.yml/badge.svg?branch=main&event=push",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://github.com/python/cpython/actions",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://dev.azure.com/python/cpython/_apis/build/status/Azure%20Pipelines%20CI?branchName=main",
+      "ok": null,
+      "status": 405,
+      "note": "HTTP 405（被拦/限流，未验证）"
+    },
+    {
+      "url": "https://dev.azure.com/python/cpython/_build/latest?definitionId=4&branchName=main",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://img.shields.io/badge/discourse-join_chat-brightgreen.svg",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://discuss.python.org/",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://www.python.org",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://github.com/python/cpython",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://github.com/python/cpython/issues",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://docs.python.org",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://devguide.python.org/",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://www.python.org/",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://devguide.python.org/getting-started/setup-building.html#build-dependencies",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/main/Mac/README.rst",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/main/PCbuild/readme.txt",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://github.com/python/cpython/blob/main/PC/layout/README.md",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://docs.python.org/3.16/whatsnew/3.16.html",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://github.com/python/cpython/tree/main/Misc/NEWS.d",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://github.com/python/cpython/commits/main",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    },
+    {
+      "url": "https://docs.python.org/3.16/",
+      "ok": true,
+      "status": 200,
+      "note": "OK"
+    }
+  ],
+  "readme_present": true,
+  "readme_chars": 8915,
+  "dependency_files": [
+    "Doc/includes/newtypes/pyproject.toml",
+    "Doc/includes/newtypes/setup.py",
+    "Doc/requirements.txt",
+    "Lib/test/libregrtest/setup.py",
+    "Lib/test/test_cext/setup.py",
+    "Lib/test/test_importlib/metadata/data/sources/example/setup.py",
+    "Lib/test/test_importlib/metadata/data/sources/example2/pyproject.toml",
+    "Platforms/emscripten/browser_test/package-lock.json",
+    "Platforms/emscripten/browser_test/package.json",
+    "Tools/peg_generator/pyproject.toml"
+  ],
+  "api_calls": 3,
+  "llm_enabled": "未启用（无 OPENAI_API_KEY）：本报告分数完全由规则引擎给出，未使用任何 LLM。",
+  "llm_commentary": null
+}
