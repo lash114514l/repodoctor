@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoDoctor — AI 仓库体检</title>
+<style>
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+  h1 { font-size: 1.6rem; } p.sub { color: #666; }
+  form { display: flex; gap: .5rem; margin: 1rem 0; }
+  input { flex: 1; padding: .6rem; font-size: 1rem; }
+  button { padding: .6rem 1.2rem; font-size: 1rem; cursor: pointer; }
+  #status { color: #666; min-height: 1.4em; }
+  #result { display: none; }
+  .score { font-size: 2.4rem; font-weight: bold; }
+  table { border-collapse: collapse; width: 100%; margin: .5rem 0; }
+  th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
+  ul { line-height: 1.6; }
+  .dead { color: #b00020; } .ok { color: #0a7a2f; }
+  code { background: #f2f2f2; padding: .1em .3em; }
+</style>
+</head>
+<body>
+<h1>🩺 RepoDoctor — AI 仓库体检</h1>
+<p class="sub">粘贴一个公开 GitHub 仓库地址，自动检查 README、LICENSE、CI、测试、依赖、死链与安全文件，给出 0–100 分体检报告。只读检查，不改动仓库。</p>
+<form id="f">
+  <input id="repo" placeholder="owner/repo 或 https://github.com/owner/repo" value="psf/requests" required>
+  <button type="submit">开始体检</button>
+</form>
+<p id="status"></p>
+<div id="result">
+  <p><span class="score" id="score"></span> <span id="grade"></span></p>
+  <p id="meta"></p>
+  <h2>类别得分</h2>
+  <table><thead><tr><th>类别</th><th>得分</th></tr></thead><tbody id="cats"></tbody></table>
+  <h2>发现的问题</h2>
+  <ul id="findings"></ul>
+  <h2>修复建议</h2>
+  <ol id="fixes"></ol>
+  <h2>README 链接检查</h2>
+  <ul id="links"></ul>
+  <p id="llm"></p>
+  <p><button id="dl">下载 Markdown 报告</button></p>
+</div>
+<script>
+let lastMd = "";
+document.getElementById("f").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const repo = document.getElementById("repo").value.trim();
+  const st = document.getElementById("status");
+  const res = document.getElementById("result");
+  res.style.display = "none"; st.textContent = "体检中（正在调 GitHub API + 验证 README 链接）…";
+  try {
+    const r = await fetch("/api/check", { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify({ repo }) });
+    const d = await r.json();
+    if (!r.ok) { st.textContent = "失败：" + (d.error || r.status); return; }
+    st.textContent = "完成 · 生成于 " + d.generated_at + "（UTC）";
+    document.getElementById("score").textContent = d.score + " / 100";
+    document.getElementById("grade").textContent = d.grade + " 级 · " + d.repo;
+    document.getElementById("meta").textContent =
+      `Stars ${d.meta.stars} · Forks ${d.meta.forks} · 语言 ${d.meta.language || "—"} · 文件 ${d.meta.file_count} 个 · GitHub API 调用 ${d.api_calls} 次`;
+    document.getElementById("cats").innerHTML =
+      Object.entries(d.categories).map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("");
+    document.getElementById("findings").innerHTML =
+      d.findings.length ? d.findings.map(f => `<li>[${f.severity}]（${f.category}）${f.message}</li>`).join("") : "<li>未发现问题。</li>";
+    document.getElementById("fixes").innerHTML =
+      d.fixes.length ? d.fixes.map(f => `<li>${f}</li>`).join("") : "<li>暂无，继续保持。</li>";
+    document.getElementById("links").innerHTML =
+      d.links_checked.length ? d.links_checked.map(l =>
+        `<li class="${l.ok === true ? "ok" : l.ok === false ? "dead" : ""}">[${l.ok === true ? "OK" : l.ok === false ? "死链" : "未验证"}] ${l.url}（${l.note}）</li>`).join("")
+      : "<li>README 中无外部链接。</li>";
+    document.getElementById("llm").textContent = "LLM 点评：" + d.llm_enabled +
+      (d.llm_commentary ? " " + d.llm_commentary : "");
+    // 简易 Markdown（与服务端报告同结构的关键部分）
+    lastMd = "# RepoDoctor 体检报告：" + d.repo + "\n\n总分：" + d.score + " / 100（" + d.grade + " 级）\n\n" +
+      Object.entries(d.categories).map(([k, v]) => `- ${k}：${v}`).join("\n") + "\n\n## 发现的问题\n" +
+      d.findings.map(f => `- [${f.severity}] ${f.message}`).join("\n") + "\n\n## 修复建议\n" +
+      d.fixes.map((f, i) => `${i + 1}. ${f}`).join("\n") + "\n";
+    res.style.display = "block";
+  } catch (err) { st.textContent = "请求失败：" + err; }
+});
+document.getElementById("dl").addEventListener("click", () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([lastMd], { type: "text/markdown" }));
+  a.download = "repodoctor-report.md"; a.click();
+});
+</script>
+</body>
+</html>
