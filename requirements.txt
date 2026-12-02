@@ -1,0 +1,2 @@
+# RepoDoctor 只用 Python 3.10+ 标准库，无第三方依赖。
+# 本文件故意为空：无需 pip install，python3 -m unittest / python3 -m src.repodoctor 即可直接运行。
